@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IoT Research Portal - Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='design.css') }}">
+    
+    <style>
+        /* MPANGILIO MPYA WA PICHA ILI IONEKANE YOTE */
+        .profile-card-header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            border-radius: 15px 15px 0 0;
+            padding: 30px;
+            margin: -1.5rem -1.5rem 2rem -1.5rem; /* Inakaa vizuri juu ya kadi */
+        }
+
+        .profile-image-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .profile-image-full {
+            /* Hapa ndipo siri ilipo: tunatumia width na height auto */
+            width: auto;
+            max-width: 220px;       /* Upana mzuri kwa picha ya portrait */
+            height: auto;
+            max-height: 350px;      /* Huruhusu picha kurefuka kuanzia kichwa hadi miguuni */
+            object-fit: contain;    /* Inazuia picha isikatwe (No cropping) */
+            border-radius: 12px;    /* Kona laini za kisasa */
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image-full:hover {
+            transform: translateY(-5px); /* Inainuka kidogo ukigusa */
+        }
+
+        .user-name-tag {
+            color: white;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .user-role-tag {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+        }
+
+        /* Maboresho ya Kadi */
+        .card-custom {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden; /* Muhimu kwa ajili ya header background */
+        }
+    </style>
+</head>
+<body class="bg-light">
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar bg-dark text-white p-4" style="min-width: 260px; min-height: 100vh; position: sticky; top: 0;">
+        <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-cpu-fill"></i> IoT-RESEARCH</h4>
+        <nav class="nav flex-column gap-2">
+            <a class="nav-link text-white opacity-75 py-2" href="/"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a class="nav-link text-white opacity-75 py-2" href="/catalog"><i class="bi bi-folder2-open me-2"></i> Catalog</a>
+            <a class="nav-link text-white active bg-primary rounded py-2" href="/settings"><i class="bi bi-gear-fill me-2"></i> Settings</a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold m-0">Portal Settings</h2>
+            <span class="badge bg-white text-dark shadow-sm p-2 px-3 rounded-pill">
+                <i class="bi bi-calendar3 me-2"></i> May 2026
+            </span>
+        </div>
+
+        <div class="row g-4">
+            <!-- Profile Section -->
+            <div class="col-lg-7">
+                <div class="card card-custom shadow-sm p-4 h-100">
+                    
+                    <!-- HEADER YENYE PICHA KAMILI -->
+                    <div class="profile-card-header text-center">
+                        <div class="profile-image-wrapper">
+                            <!-- Picha yako sasa itatokea full kuanzia sura hadi miguuni -->
+                            <img src="{{ url_for('static', filename='Suzan.jpg') }}" 
+                                 class="profile-image-full" 
+                                 alt="Suzan Francis">
+                        </div>
+                        <h3 class="user-name-tag mb-1">Suzan Francis</h3>
+                        <p class="user-role-tag mb-0">Web Developer & IoT Researcher</p>
+                    </div>
+
+                    <div class="px-2">
+                        <h5 class="fw-bold mb-4 d-flex align-items-center">
+                            <i class="bi bi-person-lines-fill me-2 text-primary"></i> 
+                            Account Information
+                        </h5>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Full Name</label>
+                                <div class="p-2 border rounded bg-light text-dark fw-medium">Suzan Francis</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Affiliation</label>
+                                <div class="p-2 border rounded bg-light text-dark fw-medium">Ardhi University</div>
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label class="form-label small text-muted text-uppercase fw-bold">Expertise Area</label>
+                                <div class="p-2 border rounded bg-light text-dark fw-medium">Web Developer & IoT Researcher</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferences Section -->
+            <div class="col-lg-5">
+                <div class="card card-custom shadow-sm p-4 h-100">
+                    <h5 class="fw-bold mb-4 d-flex align-items-center">
+                        <i class="bi bi-sliders me-2 text-primary"></i> 
+                        System Preferences
+                    </h5>
+                    
+                    <div class="bg-light p-3 rounded-4 mb-4">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="notifySwitch" checked>
+                            <label class="form-check-label fw-medium" for="notifySwitch">Email Notifications</label>
+                            <div class="form-text text-muted small">Receive alerts when new datasets are uploaded.</div>
+                        </div>
+                        
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="publicSwitch">
+                            <label class="form-check-label fw-medium" for="publicSwitch">Public Visibility</label>
+                            <div class="form-text text-muted small">Allow other researchers to see your datasets.</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto pt-4">
+                        <button id="save-config" class="btn btn-primary w-100 py-3 fw-bold rounded-3 shadow-sm">
+                            <i class="bi bi-check2-circle me-2"></i> SAVE ALL CONFIGURATIONS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div> 
+    </div> 
+</div>
+
+<script src="{{ url_for('static', filename='file.js') }}"></script>
+</body>
+</html>

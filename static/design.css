@@ -1,0 +1,36 @@
+/* --- SEHEMU YA SEARCH BAR (NEW) --- */
+
+/* Inafanya search bar iwe na kona laini na ionekane ya kisasa */
+.input-group-text {
+    background-color: #ffffff !important;
+    border-right: none;
+    border-radius: 8px 0 0 8px !important;
+}
+
+#catalogSearch {
+    border-left: none;
+    border-radius: 0 8px 8px 0 !important;
+    box-shadow: none !important; /* Inaondoa ule mstari wa blue unapoclick */
+}
+
+#catalogSearch:focus {
+    border-color: #dee2e6;
+}
+
+/* Inatengeneza table ionekane safi zaidi */
+.table thead th {
+    border-top: none;
+    letter-spacing: 0.5px;
+    padding-bottom: 15px;
+}
+
+.table tbody td {
+    padding: 15px 10px;
+    vertical-align: middle;
+}
+
+/* Badge ya kategoria iwe na rangi laini */
+.badge {
+    font-weight: 500;
+    padding: 6px 12px;
+}
